@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magazin | Mars IT</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #fafafa;
+      color: #333;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      border-bottom: 2px solid #eee;
+      background: white;
+    }
+
+    .navbar img {
+      width: 150px;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #777;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #EF400F;
+    }
+
+    .post-btn {
+      background: white;
+      color: #EF400F;
+      border: 2px solid #EF400F;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .post-btn:hover {
+      background: #EF400F;
+      color: white;
+    }
+
+    .search-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      width: 280px;
+      font-size: 16px;
+    }
+
+    .search-btn {
+      background: #0D0D5B;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-btn:hover {
+      background: #EF400F;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      padding: 40px 60px;
+    }
+
+    .card {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 20px;
+      text-align: center;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: #0D0D5B;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .price img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .price span {
+      color: #EF400F;
+      font-weight: bold;
+    }
+
+    .card p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 60px;
+      background: #f2f2f2;
+      border-top: 2px solid #ddd;
+    }
+
+    .footer img {
+      width: 100px;
+    }
+
+    .footer a {
+      color: gray;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer a:hover {
+      color: #EF400F;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="./image 2 (6).png" alt="Mars IT Logo" />
+    </div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Learning</a>
+      <a href="#">Shop</a>
+    </nav>
+    <button class="post-btn">+ Post yaratish</button>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <section class="search-section">
+    <h1>Magazin</h1>
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <input type="text" id="searchInput" placeholder="Mahsulotni qidiring..." class="search-input" />
+      <button class="search-btn" id="searchBtn">Qidirish</button>
+    </div>
+    <h1>Haridlar tarixi</h1>
+  </section>
+
+  <!-- PRODUCT GRID -->
+  <main class="product-grid" id="productGrid"></main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 MARS IT School</p>
+    <img src="./image 2 (6).png" alt="logo" />
+    <a href="#">Политика конфиденциальности</a>
+  </footer>
+
+  <script>
+    const products = [
+      { name: "Mars Rug", price: 100, image: "./image 23.png" },
+      { name: "Mars Lamp", price: 120, image: "./image 24.png" },
+      { name: "Space Mug", price: 80, image: "./image 25.png" },
+      { name: "Red Planet T-shirt", price: 150, image: "./image 26.png" },
+      { name: "Mars Notebook", price: 70, image: "./image 27.png" },
+      { name: "Mars Cup", price: 50, image: "./image 28.png" },
+      { name: "Rocket Keychain", price: 60, image: "./image 29.png" },
+      { name: "Mars Hat", price: 90, image: "./image 30.png" },
+      { name: "Mars Mousepad", price: 110, image: "./image 31.png" },
+      { name: "Cosmic Poster", price: 100, image: "./image 32.png" },
+      { name: "Galaxy Pillow", price: 95, image: "./image 23.png" },
+      { name: "Solar Bag", price: 130, image: "./image 24.png" },
+      { name: "Mars Badge", price: 60, image: "./image 25.png" },
+      { name: "Astro Pen", price: 40, image: "./image 26.png" },
+      { name: "Space Socks", price: 55, image: "./image 27.png" },
+      { name: "Orbit Cap", price: 85, image: "./image 28.png" },
+      { name: "Moon Lamp", price: 160, image: "./image 29.png" },
+      { name: "Comet Cup", price: 75, image: "./image 30.png" },
+      { name: "Mars Key Holder", price: 65, image: "./image 31.png" },
+      { name: "Star Mug", price: 90, image: "./image 32.png" }
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+
+    // CARDLARNI CHIQARISH FUNKSIYASI
+    function displayProducts(list) {
+      productGrid.innerHTML = "";
+      if (list.length === 0) {
+        productGrid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#EF400F; font-size:20px;">Hech narsa topilmadi 😢</p>`;
+        return;
+      }
+      list.forEach((p) => {
+        const card = `
+          <div class="card">
+            <img src="${p.image}" alt="${p.name}" />
+            <h2>${p.name}</h2>
+            <div class="price">
+              <img src="./Coin 7.png" alt="coin" />
+              <span>${p.price} Coins</span>
+            </div>
+            <p>24 dona mavjud</p>
+          </div>
+        `;
+        productGrid.insertAdjacentHTML("beforeend", card);
+      });
+    }
+
+    // DASTLAB BARCHASINI CHIQARISH
+    displayProducts(products);
+
+    // QIDIRUV FUNKSIYASI
+    function searchProducts() {
+      const query = searchInput.value.toLowerCase().trim();
+      if (query === "") {
+        displayProducts(products); // So‘z o‘chirilganda barcha product qaytadi
+        return;
+      }
+      const filtered = products.filter((p) =>
+        p.name.toLowerCase().includes(query)
+      );
+      displayProducts(filtered);
+    }
+
+    // TUGMA BOSILGANDA QIDIRISH
+    searchBtn.addEventListener("click", searchProducts);
+
+    // HARF YOZILGANDA REAL VAQTDA QIDIRISH
+    searchInput.addEventListener("input", searchProducts);
+
+    // ENTER BOSILGANDA QIDIRISH
+    searchInput.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") searchProducts();
+    });
+  </script>
+</body>
+</html>
